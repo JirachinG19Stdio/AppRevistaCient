@@ -3,6 +3,7 @@ import android.os.Bundle
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import com.uteq.software.apprevistacient.utils.Enlace
 
@@ -12,8 +13,17 @@ class HtmlActivity : AppCompatActivity() {
         super.onCreate(b)
         val url = intent.getStringExtra("url").orEmpty()
         if (!Enlace.seguro(url)) { finish(); return }
-        web = WebView(this)
-        setContentView(web)
+        setContentView(R.layout.activity_html)
+        web = findViewById(R.id.web)
+        findViewById<android.widget.TextView>(R.id.volver).setOnClickListener { finish() }
+
+        // Atrás: retrocede dentro de la página; si no hay historial, cierra la pantalla.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (web.canGoBack()) web.goBack() else finish()
+            }
+        })
+
         web.settings.javaScriptEnabled = false
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = false

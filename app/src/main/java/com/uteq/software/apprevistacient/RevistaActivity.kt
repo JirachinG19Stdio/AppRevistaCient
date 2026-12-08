@@ -12,7 +12,7 @@ class RevistaActivity : AppCompatActivity() {
     private val adaptador = RevistaAdapter(datos)
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        configurarLista("Revistas científicas", adaptador) { cargar() }
+        configurarLista("Revistas científicas", adaptador, esRaiz = true) { cargar() }
         cargar()
     }
     private fun cargar() {
